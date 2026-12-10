@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100d0a"><title>Owner Dashboard | Terrifashionworld</title><link rel="stylesheet" href="/assets/style.css"></head>
+<body class="admin-body">
+<header class="admin-top"><a class="brand" href="/"><span class="crown">♛</span><span><b>Terrifashionworld</b><small>OWNER DASHBOARD</small></span></a><a href="/" class="text-link">View website ↗</a></header>
+<main class="admin-main">
+<section id="loginPanel" class="login-card"><p class="eyebrow">PRIVATE STORE ACCESS</p><h1>Welcome back.</h1><p>Sign in to manage your online store.</p><form id="loginForm"><label>Email address<input type="email" id="email" required autocomplete="username" placeholder="Owner email"></label><label>Password<input type="password" id="password" required autocomplete="current-password" placeholder="Your password"></label><button class="btn gold-btn full-btn" type="submit">Sign in to dashboard</button><p class="form-message" id="loginMessage"></p></form></section>
+<section id="dashboard" hidden>
+  <div class="dashboard-heading"><div><p class="eyebrow">STORE CONTROL CENTRE</p><h1>Your products</h1><p>Add new items, update prices and keep your catalogue fresh.</p></div><button class="btn outline-btn" id="logoutBtn">Log out</button></div>
+  <div class="stats-row"><div class="stat-card"><span>Products listed</span><strong id="productCount">0</strong></div><div class="stat-card"><span>Categories</span><strong id="categoryCount">0</strong></div><div class="stat-card"><span>Store status</span><strong class="live-status">● Live</strong></div></div>
+  <div class="admin-columns">
+    <section class="editor-card"><div class="editor-title"><h2 id="formTitle">Add a product</h2><span class="gold-dot">✦</span></div>
+      <form id="productForm">
+        <input type="hidden" id="productId">
+        <label>Product name<input id="pName" required maxlength="90" placeholder="e.g. Premium shoulder bag"></label>
+        <div class="form-two"><label>Category<select id="pCategory" required></select></label><label>Price (₦)<input id="pPrice" type="number" min="0" step="1" placeholder="e.g. 15000"></label></div>
+        <label>Description<textarea id="pDescription" rows="3" maxlength="500" placeholder="Tell customers what makes it special..."></textarea></label>
+        <div class="form-two"><label>Stock quantity<input id="pStock" type="number" min="0" step="1" value="1"></label><label>Visibility<select id="pStatus"><option value="true">Published</option><option value="false">Hidden</option></select></label></div>
+        <label>Product photo<input id="pImage" type="file" accept="image/*"><small class="hint">Choose a photo from your phone gallery. Images are automatically resized.</small></label>
+        <div id="imagePreview" class="image-preview">Product photo preview</div>
+        <div class="form-actions"><button class="btn gold-btn" type="submit" id="saveBtn">Save product</button><button class="btn outline-btn" type="button" id="resetBtn">Clear</button></div><p class="form-message" id="saveMessage"></p>
+      </form>
+    </section>
+    <section class="inventory-card"><div class="inventory-head"><div><h2>Store inventory</h2><p>Manage what customers see.</p></div><input type="search" id="adminSearch" placeholder="Find a product..."></div><div id="inventoryList" class="inventory-list"><p>Loading products…</p></div></section>
+  </div>
+  <div class="dashboard-footnote">Changes saved here are published to your live website. Keep your owner password private.</div>
+</section>
+</main><script src="/assets/admin.js"></script></body></html>
