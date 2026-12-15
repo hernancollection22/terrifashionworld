@@ -1,49 +1,124 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100d0a">
-  <title>Terrifashionworld | Wear • Slay • Repeat</title>
-  <meta name="description" content="Shop fashion, accessories, beauty, kitchen essentials and interior pieces at Terrifashionworld.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8edf0">
+<title>Terri Fashion World | Wear • Slay • Repeat</title>
+<style>
+:root{--rose:#b85f78;--rose2:#e9b8c5;--cream:#fffaf5;--ink:#292326;--muted:#766b70;--gold:#b9955b;--line:#eee2e4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+.topbar{background:#33272d;color:#fff;text-align:center;padding:10px 14px;font-size:12px;letter-spacing:1.6px}
+header{position:sticky;top:0;z-index:20;background:#fffdfb;border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;gap:20px}
+.logo{font-family:Georgia,serif;font-size:23px;letter-spacing:1.3px;font-weight:bold;color:#49343d}.logo span{display:block;font:10px Arial;letter-spacing:4px;color:var(--rose);margin-top:4px}
+.links{display:flex;gap:25px;align-items:center;font-size:13px;color:#51454a}.links a:hover{color:var(--rose)}
+.nav-actions{display:flex;align-items:center;gap:12px}.icon-btn{border:1px solid var(--line);background:white;border-radius:50%;width:39px;height:39px}
+.menu{display:none}
+.hero{background:linear-gradient(100deg,rgba(35,22,28,.72),rgba(35,22,28,.12)),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1900&q=85') center/cover;min-height:520px;display:flex;align-items:center;color:white}
+.hero-inner{max-width:1180px;width:100%;margin:auto;padding:70px 28px}
+.eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#f5dce3}
+.hero h1{font:clamp(43px,7vw,78px)/1.03 Georgia,serif;max-width:650px;margin:18px 0}
+.hero h1 em{color:#f0c5d0;font-weight:normal}.hero p{max-width:470px;line-height:1.8;color:#f7edf0;font-size:15px}
+.btn{display:inline-block;border:0;background:var(--rose);color:white;padding:15px 25px;margin-top:18px;letter-spacing:1px;font-size:12px;text-transform:uppercase;border-radius:2px}
+.btn:hover{background:#93475f}.btn.light{background:#fff;color:#50343f}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);max-width:1180px;margin:0 auto;padding:24px 20px;border-bottom:1px solid var(--line);gap:15px;text-align:center}
+.trust div{font-size:12px;color:var(--muted);letter-spacing:.4px}.trust strong{display:block;color:#49343d;font:17px Georgia;margin-bottom:5px}
+.section{max-width:1180px;margin:0 auto;padding:72px 22px}.section-head{text-align:center;margin-bottom:32px}
+.kicker{font-size:10px;letter-spacing:3px;color:var(--rose);text-transform:uppercase}
+.section h2{font:clamp(29px,4vw,42px) Georgia,serif;margin:10px 0;color:#3c2d33}
+.sub{font-size:13px;color:var(--muted);line-height:1.7}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
+.cat{position:relative;overflow:hidden;min-height:190px;background:#f5e9eb;border-radius:4px}
+.cat img{width:100%;height:190px;object-fit:cover;transition:.4s}.cat:hover img{transform:scale(1.06)}
+.cat span{position:absolute;bottom:0;left:0;right:0;padding:30px 10px 14px;color:white;font:19px Georgia;background:linear-gradient(transparent,rgba(0,0,0,.68))}
+.shop{background:var(--cream)}
+.shop .section{padding-top:68px;padding-bottom:75px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:25px 0;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid #e7d7dc;background:#fff;padding:9px 13px;border-radius:30px;font-size:11px;color:#62545a}
+.filter.active,.filter:hover{background:var(--rose);color:white;border-color:var(--rose)}
+.search{border:1px solid #e7d7dc;background:white;padding:11px 14px;border-radius:30px;min-width:220px;outline:none}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product{background:white;border:1px solid #f0e7e8;border-radius:4px;overflow:hidden}
+.product-img{height:245px;position:relative;background:#f2e8e9;overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:.4s}.product:hover img{transform:scale(1.05)}
+.tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--rose);font-size:9px;letter-spacing:1px;padding:7px 9px;text-transform:uppercase}
+.product-info{padding:15px}.product-info small{color:var(--rose);text-transform:uppercase;letter-spacing:1.5px;font-size:9px}
+.product-info h3{font:18px Georgia;margin:8px 0;color:#40343a}.product-info p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.product-actions{display:flex;gap:8px}.product-actions button{flex:1;border:1px solid var(--rose);background:white;color:var(--rose);padding:10px 5px;font-size:10px;letter-spacing:.6px;text-transform:uppercase}
+.product-actions button:first-child{background:var(--rose);color:white}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)}
+.banner{background:#ead2d8;padding:58px 22px;text-align:center}.banner h2{font:clamp(30px,4vw,44px) Georgia;margin:0 0 12px;color:#4c333d}.banner p{color:#6e555e;font-size:13px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.about img{width:100%;height:380px;object-fit:cover;border-radius:3px}.about h2{font:42px Georgia;line-height:1.12}
+footer{background:#30252b;color:#f7edf0;padding:55px 22px 22px}.footer-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}.footer-inner h3{font:22px Georgia}.footer-inner p,.footer-inner a{font-size:12px;line-height:2;color:#d6c7cc}.footer-inner a{display:block}.copyright{max-width:1180px;margin:35px auto 0;padding-top:18px;border-top:1px solid #55464d;font-size:10px;color:#c8b8bf}
+.cart-panel{position:fixed;inset:0;background:#0007;z-index:50;display:none;justify-content:flex-end}.cart-panel.open{display:flex}.cart{background:white;width:min(420px,100%);height:100%;padding:24px;overflow:auto}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.cart-head h2{font:25px Georgia}.close{border:0;background:none;font-size:25px}.cart-row{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}.cart-row button{border:0;background:none;color:var(--rose)}.cart-total{font-weight:bold;margin:20px 0}.wa-checkout{display:block;text-align:center;background:#278b57;color:white;padding:15px;font-size:12px;letter-spacing:1px}
+@media(max-width:850px){.links{gap:13px}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.product-img{height:220px}}
+@media(max-width:600px){.topbar{font-size:10px}.nav{padding:14px 16px}.logo{font-size:18px}.menu{display:inline-block}.links{display:none;position:absolute;top:65px;left:0;right:0;background:#fff;padding:20px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.show{display:flex}.hero{min-height:470px;background-position:58% center}.hero-inner{padding:55px 22px}.trust{padding:20px 10px;gap:8px}.trust strong{font-size:14px}.trust div{font-size:10px}.section{padding:55px 16px}.categories{grid-template-columns:repeat(2,1fr);gap:10px}.cat,.cat img{height:155px;min-height:155px}.cat span{font-size:16px}.products{gap:11px}.product-img{height:180px}.product-info{padding:11px}.product-info h3{font-size:16px}.product-actions{flex-direction:column}.search{width:100%}.toolbar{align-items:stretch}.about{grid-template-columns:1fr;gap:20px}.about img{height:270px}.about h2{font-size:35px}.footer-inner{grid-template-columns:1fr 1fr}.footer-inner>div:first-child{grid-column:1/-1}}
+</style>
 </head>
 <body>
-<header class="site-header">
-  <a class="brand" href="/"><span class="crown">♛</span><span><b>Terrifashionworld</b><small>WEAR ✦ SLAY ✦ REPEAT</small></span></a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-  <nav id="mainNav"><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#about">About</a><a href="#contact">Contact</a><a class="nav-cta" href="https://wa.me/2349067604075" target="_blank" rel="noopener">Order on WhatsApp</a></nav>
-</header>
+<div class="topbar">A LITTLE STYLE. A LOT OF CONFIDENCE. &nbsp; • &nbsp; WELCOME TO TERRI FASHION WORLD</div>
+<header><nav class="nav">
+<a class="logo" href="#">TERRI FASHION WORLD<span>WEAR • SLAY • REPEAT</span></a>
+<div class="links" id="navLinks"><a href="#home">HOME</a><a href="#categories">CATEGORIES</a><a href="#shop">SHOP</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div>
+<div class="nav-actions"><button class="icon-btn" aria-label="Shopping bag" onclick="openCart()">♡<span id="cartCount">0</span></button><button class="icon-btn menu" onclick="document.getElementById('navLinks').classList.toggle('show')" aria-label="Menu">☰</button></div>
+</nav></header>
 <main>
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">YOUR STYLE. YOUR WORLD.</p>
-      <h1>Look good.<br><em>Feel unforgettable.</em></h1>
-      <p class="hero-text">Fashion, beauty and lifestyle finds made for every side of you.</p>
-      <div class="hero-actions"><a class="btn gold-btn" href="#shop">Explore collection</a><a class="text-link" href="#categories">Browse categories ↗</a></div>
-      <div class="hero-note"><span>✦</span> Fashion for everyone, style for you!</div>
-    </div>
-    <div class="hero-art">
-      <div class="hero-circle"></div><div class="hero-label">STYLE<br><strong>STARTS<br>HERE</strong></div>
-      <div class="hero-stamp">TERRI<br>FASHION<br>WORLD</div>
-      <div class="hero-caption">Wear it your way.</div>
-    </div>
-  </section>
-  <section class="category-section section-wrap" id="categories">
-    <div class="section-heading"><div><p class="eyebrow">FIND YOUR FAVOURITE</p><h2>Shop by category</h2></div><p>Little details. Big statement.</p></div>
-    <div class="category-grid" id="categoryGrid"></div>
-  </section>
-  <section class="shop-section" id="shop">
-    <div class="section-wrap">
-      <div class="section-heading"><div><p class="eyebrow">THE LATEST FINDS</p><h2>Made to be yours</h2></div><a class="text-link" href="#contact">Need help choosing? ↗</a></div>
-      <div class="shop-tools"><div class="filter-list" id="filters"><button class="filter active" data-filter="All">All</button></div><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></div>
-      <div class="product-grid" id="productGrid"><div class="empty-state">Loading the collection…</div></div>
-    </div>
-  </section>
-  <section class="promo-band"><div><p class="eyebrow">A LITTLE SOMETHING FOR YOU</p><h2>Everyday essentials.<br><em>Extraordinary style.</em></h2></div><a class="btn dark-btn" href="https://wa.me/2349067604075" target="_blank" rel="noopener">Shop with us ↗</a></section>
-  <section class="about-section section-wrap" id="about"><div class="about-mark">♛</div><div><p class="eyebrow">WELCOME TO TERRIFASHIONWORLD</p><h2>More than a store.<br><em>It's your style destination.</em></h2><p>From statement accessories and wardrobe favourites to beauty picks and thoughtful home essentials, discover pieces that make everyday living feel special.</p></div></section>
+<section class="hero" id="home"><div class="hero-inner"><div class="eyebrow">YOUR STYLE. YOUR WORLD.</div><h1>Look good.<br><em>Feel unforgettable.</em></h1><p>Fashion, beauty and lifestyle finds made for every side of you. Discover pieces that make everyday living feel a little more beautiful.</p><a class="btn light" href="#shop">EXPLORE THE COLLECTION</a></div></section>
+<div class="trust"><div><strong>✦ Curated Finds</strong>Pieces selected with you in mind</div><div><strong>✦ Style for Every Day</strong>Find something for every moment</div><div><strong>✦ Easy Ordering</strong>Chat with us on WhatsApp</div></div>
+<section class="section" id="categories"><div class="section-head"><div class="kicker">Find your favourite</div><h2>Shop by category</h2><p class="sub">A little something for every look, mood and space.</p></div>
+<div class="categories">
+<a class="cat" href="#shop" onclick="choose('Bags')"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80"><span>Bags</span></a>
+<a class="cat" href="#shop" onclick="choose('Jewellery')"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=600&q=80"><span>Chains & Earrings</span></a>
+<a class="cat" href="#shop" onclick="choose('Shoes')"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80"><span>Shoes</span></a>
+<a class="cat" href="#shop" onclick="choose('Clothes')"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80"><span>Clothes</span></a>
+<a class="cat" href="#shop" onclick="choose('Perfume')"><img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"><span>Perfume</span></a>
+<a class="cat" href="#shop" onclick="choose('Hair')"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80"><span>Hair & Beauty</span></a>
+<a class="cat" href="#shop" onclick="choose('Kitchen')"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80"><span>Kitchen</span></a>
+<a class="cat" href="#shop" onclick="choose('Utensils')"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=80"><span>Utensils</span></a>
+<a class="cat" href="#shop" onclick="choose('Interior')"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80"><span>Home Interior</span></a>
+<a class="cat" href="#shop" onclick="choose('All')"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=80"><span>Explore All</span></a>
+</div></section>
+<div class="shop" id="shop"><section class="section"><div class="section-head"><div class="kicker">The latest edit</div><h2>Discover your next favourite</h2><p class="sub">Browse our collection and message us for prices and availability.</p></div>
+<div class="toolbar"><div class="filters" id="filters"></div><input class="search" id="search" placeholder="Search products..." oninput="renderProducts()"></div>
+<div class="products" id="products"></div></section></div>
+<section class="banner"><div class="kicker">A new look starts here</div><h2>Wear it your way.</h2><p>Good style is all about feeling like yourself.</p><a class="btn" href="#shop">SHOP THE COLLECTION</a></section>
+<section class="section about" id="about"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" alt="Fashion style"><div><div class="kicker">Welcome to our world</div><h2>Style that feels like you.</h2><p class="sub">At Terri Fashion World, we believe personal style should be fun, expressive and accessible. Explore fashion, beauty and lifestyle finds chosen to help you show up with confidence.</p><a class="btn" href="#shop">FIND YOUR STYLE</a></div></section>
 </main>
-<footer id="contact"><div class="footer-brand"><span class="crown">♛</span><b>Terrifashionworld</b><small>WEAR ✦ SLAY ✦ REPEAT</small></div><div><h3>Let's get you styled.</h3><p>Questions, orders or product enquiries? We’re one message away.</p><a class="footer-contact" href="https://wa.me/2349067604075" target="_blank" rel="noopener">WhatsApp: 0906 760 4075 ↗</a></div><div class="footer-bottom">© <span id="year"></span> Terrifashionworld. All rights reserved. <a href="/admin.html">Owner login</a></div></footer>
-<script src="/assets/store.js"></script>
+<footer id="contact"><div class="footer-inner"><div><h3>TERRI FASHION WORLD</h3><p>Wear • Slay • Repeat. Fashion, beauty and lifestyle finds for your everyday world.</p></div><div><h3>Explore</h3><a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#about">About us</a></div><div><h3>Contact</h3><p>Questions or ready to order?</p><a href="#" onclick="contactUs();return false">Chat with us on WhatsApp</a><p>Instagram: Add your Instagram handle</p></div></div><div class="copyright">© <span id="year"></span> Terri Fashion World. All rights reserved.</div></footer>
+<div class="cart-panel" id="cartPanel" onclick="if(event.target===this)closeCart()"><div class="cart"><div class="cart-head"><h2>Your shopping bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="cart-total" id="cartTotal"></div><a class="wa-checkout" href="#" onclick="checkout();return false">ORDER ON WHATSAPP</a></div></div>
+<script>
+const WHATSAPP_NUMBER = "234XXXXXXXXXX"; // Replace with your WhatsApp number, including country code, without + or spaces.
+const productsData = [
+["Everyday Chic Handbag","Bags","https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80"],
+["Classic Shoulder Bag","Bags","https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=80"],
+["Elegant Gold Chain","Jewellery","https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80"],
+["Statement Earrings","Jewellery","https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80"],
+["Everyday Heels","Shoes","https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80"],
+["The Weekend Look","Clothes","https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80"],
+["Signature Fragrance","Perfume","https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80"],
+["Beauty Essentials","Hair","https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80"],
+["Kitchen Style","Kitchen","https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80"],
+["Home Essentials","Utensils","https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80"],
+["Beautiful Living","Interior","https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80"]
+];
+let active="All", cart=[];
+const categories=["All","Bags","Jewellery","Shoes","Clothes","Perfume","Hair","Kitchen","Utensils","Interior"];
+function choose(cat){active=cat;renderFilters();renderProducts()}
+function renderFilters(){document.getElementById("filters").innerHTML=categories.map(c=>`<button class="filter ${active===c?'active':''}" onclick="choose('${c}')">${c}</button>`).join("")}
+function renderProducts(){const q=document.getElementById("search").value.toLowerCase();const list=productsData.filter(p=>(active==="All"||p[1]===active)&&(p[0]+" "+p[1]).toLowerCase().includes(q));document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-img"><img loading="lazy" src="${p[2]}" alt="${p[0]}"><span class="tag">Featured</span></div><div class="product-info"><small>${p[1]}</small><h3>${p[0]}</h3><p>Message us for price and availability.</p><div class="product-actions"><button onclick="addCart('${p[0]}')">Add to bag</button><button onclick="orderOne('${p[0]}')">Order</button></div></div></article>`).join(""):'<div class="empty">No products found. Try another search.</div>'}
+function addCart(name){cart.push(name);document.getElementById("cartCount").textContent=cart.length;openCart()}
+function openCart(){document.getElementById("cartPanel").classList.add("open");renderCart()}
+function closeCart(){document.getElementById("cartPanel").classList.remove("open")}
+function renderCart(){const el=document.getElementById("cartItems");el.innerHTML=cart.length?cart.map((n,i)=>`<div class="cart-row"><span>${n}</span><button onclick="removeCart(${i})">Remove</button></div>`).join(""):"<p>Your bag is empty. Explore the collection to add something you love.</p>";document.getElementById("cartTotal").textContent=cart.length?cart.length+" item(s) — prices confirmed on WhatsApp":""}
+function removeCart(i){cart.splice(i,1);document.getElementById("cartCount").textContent=cart.length;renderCart()}
+function validNumber(){return /^234\d{10}$/.test(WHATSAPP_NUMBER)}
+function sendWhatsApp(message){if(!validNumber()){alert("Please add your WhatsApp number in the code first. Find WHATSAPP_NUMBER near the bottom of index.html.");return}window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank")}
+function orderOne(name){sendWhatsApp("Hello Terri Fashion World, I am interested in: "+name+". Please send me the price and availability.")}
+function checkout(){if(!cart.length){alert("Your shopping bag is empty.");return}sendWhatsApp("Hello Terri Fashion World, I would like to order:\\n- "+cart.join("\\n- ")+"\\nPlease confirm prices and availability.");}
+function contactUs(){sendWhatsApp("Hello Terri Fashion World, I would like to make an enquiry.")}
+document.getElementById("year").textContent=new Date().getFullYear();renderFilters();renderProducts();
+</script>
 </body></html>
