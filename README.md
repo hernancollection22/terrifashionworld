@@ -29,3 +29,4 @@ Open `https://YOUR-SITE.netlify.app/admin.html`, sign in with the email and pass
 - The first deployment must be completed before the dashboard can save products, because the backend runs on Netlify.
 - The flyer date range is not preloaded as a promotion. Update promotions only when the owner has current dates and terms.
 - The WhatsApp button currently points to `+234 906 760 4075` from the supplied flyer. Update the number in `index.html` and `assets/store.js` if the business uses a different line.
+Updated Terri Fashion World admin deployment.
