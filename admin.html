@@ -1,27 +1,52 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100d0a"><title>Owner Dashboard | Terrifashionworld</title><link rel="stylesheet" href="/assets/style.css"></head>
-<body class="admin-body">
-<header class="admin-top"><a class="brand" href="/"><span class="crown">♛</span><span><b>Terrifashionworld</b><small>OWNER DASHBOARD</small></span></a><a href="/" class="text-link">View website ↗</a></header>
-<main class="admin-main">
-<section id="loginPanel" class="login-card"><p class="eyebrow">PRIVATE STORE ACCESS</p><h1>Welcome back.</h1><p>Sign in to manage your online store.</p><form id="loginForm"><label>Email address<input type="email" id="email" required autocomplete="username" placeholder="Owner email"></label><label>Password<input type="password" id="password" required autocomplete="current-password" placeholder="Your password"></label><button class="btn gold-btn full-btn" type="submit">Sign in to dashboard</button><p class="form-message" id="loginMessage"></p></form></section>
-<section id="dashboard" hidden>
-  <div class="dashboard-heading"><div><p class="eyebrow">STORE CONTROL CENTRE</p><h1>Your products</h1><p>Add new items, update prices and keep your catalogue fresh.</p></div><button class="btn outline-btn" id="logoutBtn">Log out</button></div>
-  <div class="stats-row"><div class="stat-card"><span>Products listed</span><strong id="productCount">0</strong></div><div class="stat-card"><span>Categories</span><strong id="categoryCount">0</strong></div><div class="stat-card"><span>Store status</span><strong class="live-status">● Live</strong></div></div>
-  <div class="admin-columns">
-    <section class="editor-card"><div class="editor-title"><h2 id="formTitle">Add a product</h2><span class="gold-dot">✦</span></div>
-      <form id="productForm">
-        <input type="hidden" id="productId">
-        <label>Product name<input id="pName" required maxlength="90" placeholder="e.g. Premium shoulder bag"></label>
-        <div class="form-two"><label>Category<select id="pCategory" required></select></label><label>Price (₦)<input id="pPrice" type="number" min="0" step="1" placeholder="e.g. 15000"></label></div>
-        <label>Description<textarea id="pDescription" rows="3" maxlength="500" placeholder="Tell customers what makes it special..."></textarea></label>
-        <div class="form-two"><label>Stock quantity<input id="pStock" type="number" min="0" step="1" value="1"></label><label>Visibility<select id="pStatus"><option value="true">Published</option><option value="false">Hidden</option></select></label></div>
-        <label>Product photo<input id="pImage" type="file" accept="image/*"><small class="hint">Choose a photo from your phone gallery. Images are automatically resized.</small></label>
-        <div id="imagePreview" class="image-preview">Product photo preview</div>
-        <div class="form-actions"><button class="btn gold-btn" type="submit" id="saveBtn">Save product</button><button class="btn outline-btn" type="button" id="resetBtn">Clear</button></div><p class="form-message" id="saveMessage"></p>
-      </form>
-    </section>
-    <section class="inventory-card"><div class="inventory-head"><div><h2>Store inventory</h2><p>Manage what customers see.</p></div><input type="search" id="adminSearch" placeholder="Find a product..."></div><div id="inventoryList" class="inventory-list"><p>Loading products…</p></div></section>
-  </div>
-  <div class="dashboard-footnote">Changes saved here are published to your live website. Keep your owner password private.</div>
-</section>
-</main><script src="/assets/admin.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terri Fashion World | Admin</title>
+<style>
+:root{--rose:#b85f78;--ink:#30252b;--muted:#786b70;--line:#eadfe2;--cream:#fffaf7}*{box-sizing:border-box}body{margin:0;background:#f8f3f2;color:var(--ink);font-family:Arial,sans-serif}.wrap{max-width:1100px;margin:auto;padding:22px}.brand{font:24px Georgia;letter-spacing:1px}.brand small{display:block;font:10px Arial;letter-spacing:3px;color:var(--rose);margin-top:5px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 8px 30px #30252b0a}.login{max-width:430px;margin:9vh auto}.muted{color:var(--muted);font-size:13px;line-height:1.6}label{display:block;font-size:12px;font-weight:bold;margin:14px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:7px;background:#fff;font:14px Arial}textarea{min-height:80px;resize:vertical}.btn{border:0;background:var(--rose);color:white;padding:12px 17px;border-radius:7px;font-weight:bold;cursor:pointer}.btn.secondary{background:#f2e5e9;color:#814257}.btn.danger{background:#9e3e4c}.btn:disabled{opacity:.55}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}.stat strong{display:block;font:28px Georgia;margin-top:5px}.layout{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}.products{display:grid;gap:10px}.item{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:10px;border-radius:9px}.item img{width:65px;height:65px;object-fit:cover;border-radius:7px;background:#f4e9eb}.item-info{flex:1;min-width:0}.item-info b{display:block;font-size:14px}.item-info small{color:var(--muted);font-size:11px}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.actions button{font-size:11px;padding:7px 9px}.form-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.notice{padding:11px;border-radius:7px;background:#f7edf0;color:#704050;font-size:12px;margin:12px 0}.status{font-size:10px;color:#26734d}.status.off{color:#a04b45}.filehint{font-size:11px;color:var(--muted);margin-top:5px}@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.wrap{padding:14px}.panel{padding:16px}}@media(max-width:420px){.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:22px}.brand{font-size:20px}}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><div class="brand">TERRI FASHION WORLD<small>OWNER DASHBOARD</small></div><a href="/" class="muted">View store ↗</a></div>
+  <section id="loginBox" class="panel login"><h2 style="font:30px Georgia;margin:0 0 8px">Welcome back</h2><p class="muted">Sign in to manage your store products and inventory.</p>
+    <form id="loginForm"><label>Email address</label><input id="email" type="email" autocomplete="username" required placeholder="Your admin email"><label>Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Your password"><button class="btn" style="width:100%;margin-top:18px">Sign in</button></form><div id="loginMsg" class="notice hidden"></div>
+  </section>
+  <section id="dashboard" class="hidden">
+    <div class="top"><div><h1 style="font:32px Georgia;margin:0">Store overview</h1><p class="muted">Manage your products, prices and stock here.</p></div><button class="btn secondary" id="logoutBtn">Log out</button></div>
+    <div class="stats"><div class="stat"><span class="muted">All products</span><strong id="totalCount">0</strong></div><div class="stat"><span class="muted">Published</span><strong id="publishedCount">0</strong></div><div class="stat"><span class="muted">Total stock</span><strong id="stockCount">0</strong></div></div>
+    <div class="layout">
+      <div class="panel"><h2 id="formTitle" style="font:25px Georgia;margin:0">Add a product</h2><p class="muted">Upload a product photo from your phone or computer.</p>
+        <form id="productForm"><input type="hidden" id="productId"><input type="hidden" id="existingImage">
+          <label>Product name *</label><input id="name" required maxlength="100" placeholder="e.g. Luxury handbag">
+          <label>Category</label><select id="category"><option>Bags</option><option>Jewellery</option><option>Shoes</option><option>Clothes</option><option>Perfume</option><option>Hair</option><option>Kitchen</option><option>Utensils</option><option>Interior</option><option>Other</option></select>
+          <label>Description</label><textarea id="description" placeholder="Short product description"></textarea>
+          <label>Price (optional)</label><input id="price" placeholder="e.g. ₦15,000">
+          <label>Quantity in stock</label><input id="quantity" type="number" min="0" max="100000" value="10">
+          <label>Product photo</label><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"><div class="filehint">JPG, PNG or WEBP. Maximum 5 MB.</div>
+          <label style="display:flex;align-items:center;gap:8px;font-weight:normal"><input id="published" type="checkbox" checked style="width:auto"> Publish this product on the website</label>
+          <div class="form-actions"><button class="btn" id="saveBtn">Save product</button><button class="btn secondary" type="button" id="resetBtn">Clear</button></div>
+        </form><div id="formMsg" class="notice hidden"></div>
+      </div>
+      <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="font:25px Georgia;margin:0">Your products</h2><button class="btn secondary" id="refreshBtn">Refresh</button></div><p class="muted">Edit details, hide products or delete items.</p><div id="productList" class="products"></div></div>
+    </div>
+  </section>
+</div>
+<script>
+const API="/.netlify/functions/store-api";
+const $=id=>document.getElementById(id);
+let products=[];
+function message(id,text){$(id).textContent=text;$(id).classList.remove("hidden")}
+async function call(url,options={}){const r=await fetch(url,{credentials:"same-origin",...options});let data={};try{data=await r.json()}catch{}if(!r.ok)throw new Error(data.error||"Request failed.");return data}
+async function loadProducts(){const data=await call(API+"?admin=1");products=data.products||[];render()}
+function render(){ $("totalCount").textContent=products.length;$("publishedCount").textContent=products.filter(p=>p.published).length;$("stockCount").textContent=products.reduce((n,p)=>n+(Number(p.quantity)||0),0);
+ $("productList").innerHTML=products.length?products.map(p=>`<div class="item"><img src="${p.image||'https://placehold.co/100x100/f4e9eb/805566?text=Photo'}" alt=""><div class="item-info"><b>${esc(p.name)}</b><small>${esc(p.category)} · Stock: ${p.quantity} · ${p.price?esc(p.price):"Price not set"}</small><div class="status ${p.published?'':'off'}">${p.published?'Published':'Hidden'}</div><div class="actions"><button class="btn secondary" onclick="editProduct('${p.id}')">Edit</button><button class="btn secondary" onclick="toggleProduct('${p.id}')">${p.published?'Hide':'Publish'}</button><button class="btn danger" onclick="deleteProduct('${p.id}')">Delete</button></div></div></div>`).join(""):'<p class="muted">No products yet. Add your first product using the form.</p>'}
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{await call(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"login",email:$("email").value,password:$("password").value})});$("loginBox").classList.add("hidden");$("dashboard").classList.remove("hidden");await loadProducts()}catch(err){message("loginMsg",err.message)}finally{b.disabled=false}});
+$("logoutBtn").onclick=async()=>{await call(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"logout"})});$("dashboard").classList.add("hidden");$("loginBox").classList.remove("hidden");$("password").value=""};
+$("refreshBtn").onclick=()=>loadProducts().catch(e=>alert(e.message));
+$("resetBtn").onclick=resetForm;
+function resetForm(){$("productForm").reset();$("productId").value="";$("existingImage").value="";$("quantity").value=10;$("published").checked=true;$("formTitle").textContent="Add a product";$("saveBtn").textContent="Save product"}
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;$("productId").value=p.id;$("name").value=p.name;$("category").value=p.category;$("description").value=p.description||"";$("price").value=p.price||"";$("quantity").value=p.quantity;$("existingImage").value=p.image||"";$("published").checked=p.published;$("formTitle").textContent="Edit product";$("saveBtn").textContent="Update product";window.scrollTo({top:0,behavior:"smooth"})}
+$("productForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("saveBtn");b.disabled=true;b.textContent="Saving...";try{const f=new FormData();f.set("action","save");["productId","name","category","description","price","quantity","existingImage"].forEach((id)=>f.set(({productId:"id"}[id]||id),$(id).value));f.set("published",String($("published").checked));if($("photo").files[0])f.set("photo",$("photo").files[0]);await call(API,{method:"POST",body:f});message("formMsg","Product saved successfully.");resetForm();await loadProducts()}catch(err){message("formMsg",err.message)}finally{b.disabled=false;b.textContent="Save product"}});
+async function toggleProduct(id){try{await postAction("toggle",id);await loadProducts()}catch(e){alert(e.message)}}
+async function deleteProduct(id){if(!confirm("Delete this product permanently?"))return;try{await postAction("delete",id);await loadProducts()}catch(e){alert(e.message)}}
+async function postAction(action,id){const f=new FormData();f.set("action",action);f.set("id",id);await call(API,{method:"POST",body:f})}
+</script></body></html>

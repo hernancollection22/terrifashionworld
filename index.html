@@ -87,28 +87,24 @@ footer{background:#30252b;color:#f7edf0;padding:55px 22px 22px}.footer-inner{max
 <section class="banner"><div class="kicker">A new look starts here</div><h2>Wear it your way.</h2><p>Good style is all about feeling like yourself.</p><a class="btn" href="#shop">SHOP THE COLLECTION</a></section>
 <section class="section about" id="about"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" alt="Fashion style"><div><div class="kicker">Welcome to our world</div><h2>Style that feels like you.</h2><p class="sub">At Terri Fashion World, we believe personal style should be fun, expressive and accessible. Explore fashion, beauty and lifestyle finds chosen to help you show up with confidence.</p><a class="btn" href="#shop">FIND YOUR STYLE</a></div></section>
 </main>
-<footer id="contact"><div class="footer-inner"><div><h3>TERRI FASHION WORLD</h3><p>Wear • Slay • Repeat. Fashion, beauty and lifestyle finds for your everyday world.</p></div><div><h3>Explore</h3><a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#about">About us</a></div><div><h3>Contact</h3><p>Questions or ready to order?</p><a href="#" onclick="contactUs();return false">Chat with us on WhatsApp</a><p>Instagram: Add your Instagram handle</p></div></div><div class="copyright">© <span id="year"></span> Terri Fashion World. All rights reserved.</div></footer>
+<footer id="contact"><div class="footer-inner"><div><h3>TERRI FASHION WORLD</h3><p>Wear • Slay • Repeat. Fashion, beauty and lifestyle finds for your everyday world.</p></div><div><h3>Explore</h3><a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#about">About us</a><a href="/admin.html">Owner login</a></div><div><h3>Contact</h3><p>Questions or ready to order?</p><a href="#" onclick="contactUs();return false">Chat with us on WhatsApp</a><p>Instagram: Add your Instagram handle</p></div></div><div class="copyright">© <span id="year"></span> Terri Fashion World. All rights reserved.</div></footer>
 <div class="cart-panel" id="cartPanel" onclick="if(event.target===this)closeCart()"><div class="cart"><div class="cart-head"><h2>Your shopping bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="cart-total" id="cartTotal"></div><a class="wa-checkout" href="#" onclick="checkout();return false">ORDER ON WHATSAPP</a></div></div>
 <script>
 const WHATSAPP_NUMBER = "2349067604075"; // Replace with your WhatsApp number, including country code, without + or spaces.
-const productsData = [
+let productsData = [];
+const sampleProducts = [
 ["Everyday Chic Handbag","Bags","https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80"],
-["Classic Shoulder Bag","Bags","https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=80"],
 ["Elegant Gold Chain","Jewellery","https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80"],
-["Statement Earrings","Jewellery","https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80"],
 ["Everyday Heels","Shoes","https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80"],
 ["The Weekend Look","Clothes","https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80"],
-["Signature Fragrance","Perfume","https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80"],
-["Beauty Essentials","Hair","https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80"],
-["Kitchen Style","Kitchen","https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80"],
-["Home Essentials","Utensils","https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80"],
-["Beautiful Living","Interior","https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80"]
+["Signature Fragrance","Perfume","https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80"]
 ];
 let active="All", cart=[];
 const categories=["All","Bags","Jewellery","Shoes","Clothes","Perfume","Hair","Kitchen","Utensils","Interior"];
 function choose(cat){active=cat;renderFilters();renderProducts()}
 function renderFilters(){document.getElementById("filters").innerHTML=categories.map(c=>`<button class="filter ${active===c?'active':''}" onclick="choose('${c}')">${c}</button>`).join("")}
-function renderProducts(){const q=document.getElementById("search").value.toLowerCase();const list=productsData.filter(p=>(active==="All"||p[1]===active)&&(p[0]+" "+p[1]).toLowerCase().includes(q));document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-img"><img loading="lazy" src="${p[2]}" alt="${p[0]}"><span class="tag">Featured</span></div><div class="product-info"><small>${p[1]}</small><h3>${p[0]}</h3><p>Message us for price and availability.</p><div class="product-actions"><button onclick="addCart('${p[0]}')">Add to bag</button><button onclick="orderOne('${p[0]}')">Order</button></div></div></article>`).join(""):'<div class="empty">No products found. Try another search.</div>'}
+function renderProducts(){const q=document.getElementById("search").value.toLowerCase();const list=productsData.filter(p=>(active==="All"||p.category===active)&&(p.name+" "+p.category+" "+(p.description||"")).toLowerCase().includes(q));document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-img"><img loading="lazy" src="${p.image||'https://placehold.co/600x600/f4e9eb/805566?text=Terri+Fashion'}" alt="${p.name}"><span class="tag">${p.category}</span></div><div class="product-info"><small>${p.category}</small><h3>${p.name}</h3><p>${p.description||"Message us for price and availability."}</p><div class="product-actions"><button onclick="addCart('${String(p.name).replace(/'/g,"&#39;")}')">Add to bag</button><button onclick="orderOne('${String(p.name).replace(/'/g,"&#39;")}')">Order</button></div></div></article>`).join(""):'<div class="empty">No products found in this category yet.</div>'}
+async function loadStoreProducts(){try{const response=await fetch('/.netlify/functions/store-api');if(!response.ok)throw new Error('');const data=await response.json();productsData=(data.products||[]).map(p=>({name:p.name,category:p.category,description:p.description,image:p.image,price:p.price,quantity:p.quantity}));if(!productsData.length)productsData=sampleProducts.map(p=>({name:p[0],category:p[1],image:p[2],description:"Message us for price and availability."}));renderProducts()}catch{productsData=sampleProducts.map(p=>({name:p[0],category:p[1],image:p[2],description:"Message us for price and availability."}));renderProducts()}}
 function addCart(name){cart.push(name);document.getElementById("cartCount").textContent=cart.length;openCart()}
 function openCart(){document.getElementById("cartPanel").classList.add("open");renderCart()}
 function closeCart(){document.getElementById("cartPanel").classList.remove("open")}
@@ -119,6 +115,6 @@ function sendWhatsApp(message){if(!validNumber()){alert("Please add your WhatsAp
 function orderOne(name){sendWhatsApp("Hello Terri Fashion World, I am interested in: "+name+". Please send me the price and availability.")}
 function checkout(){if(!cart.length){alert("Your shopping bag is empty.");return}sendWhatsApp("Hello Terri Fashion World, I would like to order:\\n- "+cart.join("\\n- ")+"\\nPlease confirm prices and availability.");}
 function contactUs(){sendWhatsApp("Hello Terri Fashion World, I would like to make an enquiry.")}
-document.getElementById("year").textContent=new Date().getFullYear();renderFilters();renderProducts();
+document.getElementById("year").textContent=new Date().getFullYear();renderFilters();loadStoreProducts();
 </script>
 </body></html>
